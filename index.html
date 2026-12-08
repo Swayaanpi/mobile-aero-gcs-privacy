@@ -1,4 +1,3 @@
-$html = @'
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,6 +55,3 @@ $html = @'
   </div>
 </body>
 </html>
-'@
-[System.IO.File]::WriteAllText("privacy_index.html", $html.Replace("`r`n", "`n"), [System.Text.UTF8Encoding]::new($false))
-notepad privacy_index.html
