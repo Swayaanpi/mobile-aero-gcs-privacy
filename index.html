@@ -1,3 +1,4 @@
+$html = @'
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,35 +16,46 @@
 </head>
 <body>
   <h1>Privacy Policy — Mobile Aero GCS</h1>
-  <p class="meta"><strong>Effective Date:</strong> November 30, 2026 &nbsp;|&nbsp; <strong>Organization:</strong> IIITDM Kurnool (Funded by SwaYaan, MeitY)</p>
+  <p class="meta"><strong>Effective Date:</strong> December 8, 2026  |  <strong>Organization:</strong> IIITDM Kurnool (Funded by SwaYaan, MeitY)</p>
 
-  <p><strong>Mobile Aero GCS</strong> is an unmanned aerial vehicle (UAV) Ground Control Station application developed at the Indian Institute of Information Technology, Design and Manufacturing (IIITDM) Kurnool, with funding support from <strong>SwaYaan</strong> (Ministry of Electronics and Information Technology, Government of India). We respect your privacy and are committed to protecting it.</p>
+  <p><strong>Mobile Aero GCS</strong> (<code>com.directmavlink.direct_mavlink_gcs</code>) is an unmanned aerial vehicle (UAV) Ground Control Station application developed at the Indian Institute of Information Technology, Design and Manufacturing (IIITDM) Kurnool, with funding support from <strong>SwaYaan</strong> (Ministry of Electronics and Information Technology, Government of India). We respect your privacy and are committed to protecting your information.</p>
 
-  <h2>1. Information We Do Not Collect</h2>
-  <p>Mobile Aero GCS operates offline-capable and locally on your device. We <strong>do not</strong> collect, store on external servers, sell, or share any personal information, telemetry logs, flight paths, or account credentials with third parties or advertisers.</p>
-
-  <h2>2. Device Permissions &amp; How They Are Used</h2>
+  <h2>1. Information We Collect & How It Is Used</h2>
   <ul>
-    <li><strong>Location (Fine &amp; Coarse GPS):</strong> Used solely on your device to center the flight map on the operator's ground station position and calculate relative distance/home coordinates. Location data is never transmitted to any external server.</li>
-    <li><strong>Bluetooth (Scan &amp; Connect):</strong> Used to establish a local Serial Port Profile (SPP) connection with your telemetry bridge (e.g., ESP32 / HC-05) for MAVLink flight controller communication.</li>
-    <li><strong>USB OTG / Serial Access:</strong> Used to communicate directly with connected flight controllers (e.g., Pixhawk / Cube) and SiK telemetry radios over USB.</li>
-    <li><strong>Local Storage:</strong> Used only to save and open your MAVLink parameter files (<code>.param</code>), mission waypoint files (<code>.waypoints</code>), and DataFlash flight logs (<code>.bin</code>) on your device.</li>
-    <li><strong>Internet Access:</strong> Used only to fetch public map tiles (OpenStreetMap / satellite imagery), official ArduPilot parameter documentation, and firmware catalogs when requested by the user.</li>
+    <li><strong>Account & Organization Profile:</strong> When you register or sign in, we collect your name, email address, organization affiliation, and optional profile photo via <strong>Google Firebase Authentication</strong> and <strong>Cloud Firestore</strong> to authenticate operators, assign organization roles, and manage shared fleet access.</li>
+    <li><strong>Flight, Hardware & Activity Records:</strong> When connected to a flight controller, the app records hardware identifiers (board UID), organization-assigned drone names, flight summaries (duration, max altitude/speed/distance, flight modes, RC mode usage, and safety/crash alerts), and in-app activity logs scoped to your user account and organization.</li>
+    <li><strong>No Sale or Advertising Use:</strong> We <strong>do not</strong> sell, rent, or share your personal data or flight records with third-party advertisers or data brokers. The app contains <strong>no advertisements</strong>.</li>
+  </ul>
+
+  <h2>2. Device Permissions & Local Features</h2>
+  <ul>
+    <li><strong>Location (Fine & Coarse GPS):</strong> Used on your device to center the flight map on the ground station position, calculate relative distance/home coordinates, and support Bluetooth scanning on Android.</li>
+    <li><strong>Bluetooth (Scan & Connect):</strong> Used to establish a local Serial Port Profile (SPP) or BLE connection with your telemetry bridge (e.g., ESP32 / HC-05) for MAVLink communication.</li>
+    <li><strong>USB OTG / Serial Access:</strong> Used to communicate directly with connected flight controllers (e.g., Pixhawk / Cube / Radiolink) and SiK telemetry radios over USB, and to flash official or user-selected <code>.apj</code> firmware.</li>
+    <li><strong>Local Storage:</strong> Used to save and open MAVLink parameter files (<code>.param</code>), mission waypoint files (<code>.waypoints</code>), DataFlash flight logs (<code>.bin</code>/<code>.tlog</code>), and local firmware files (<code>.apj</code>) on your device.</li>
+    <li><strong>Internet Access:</strong> Used for Firebase authentication/cloud sync, fetching map tiles, and downloading official ArduPilot parameter metadata and firmware catalogs when requested by the user.</li>
   </ul>
 
   <h2>3. Third-Party Services</h2>
-  <p>When map views are open, standard map tile requests are made to third-party map tile providers (such as OpenStreetMap or ArcGIS/Google tile endpoints) solely to render map imagery. The app contains <strong>no advertisements</strong> and <strong>no analytics/tracking SDKs</strong>.</p>
+  <p>Mobile Aero GCS uses <strong>Google Firebase (Authentication & Cloud Firestore)</strong> for account and fleet record management, third-party map tile providers (such as OpenStreetMap / ArcGIS / Google tile endpoints) to render map imagery, and official ArduPilot servers (<code>firmware.ardupilot.org</code>, <code>autotest.ardupilot.org</code>) for firmware and parameter metadata.</p>
 
-  <h2>4. Children's Privacy</h2>
+  <h2>4. Data Security, Retention & Deletion</h2>
+  <p>All cloud communication is encrypted in transit over HTTPS/TLS and protected by Firebase Authentication and Firestore Security Rules. Account and flight records are retained while your account is active. To request deletion of your account and associated cloud records, email <strong>swayaanpi@iiitk.ac.in</strong>.</p>
+
+  <h2>5. Children's Privacy</h2>
   <p>Mobile Aero GCS is a technical UAV Ground Control Station tool intended for researchers, engineers, students, and UAV operators, and is not directed at children under 13.</p>
 
-  <h2>5. Changes to This Policy</h2>
+  <h2>6. Changes to This Policy</h2>
   <p>We may update this Privacy Policy from time to time as new features are added. Any updates will be reflected by revising the Effective Date at the top of this page.</p>
 
   <div class="card">
-    <strong>Contact &amp; Attribution</strong><br>
-    IIITDM Kurnool — Unmanned Aerial Systems &amp; GCS Development Team<br>
+    <strong>Contact & Attribution</strong><br>
+    IIITDM Kurnool — Unmanned Aerial Systems & GCS Development Team<br>
+    Contact / Data Deletion Requests: <a href="mailto:swayaanpi@iiitk.ac.in">swayaanpi@iiitk.ac.in</a><br>
     Funded by SwaYaan (MeitY, Govt. of India): <a href="https://swayaan.meity.gov.in/">https://swayaan.meity.gov.in/</a>
   </div>
 </body>
 </html>
+'@
+[System.IO.File]::WriteAllText("privacy_index.html", $html.Replace("`r`n", "`n"), [System.Text.UTF8Encoding]::new($false))
+notepad privacy_index.html
